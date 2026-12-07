@@ -1,0 +1,89 @@
+# TrialGuard
+
+**Never get charged for a forgotten free trial.**
+
+TrialGuard is a free browser extension. When you start a free trial, it offers to track it. Before the trial turns into a paid subscription, it warns you and gives you a one-click link to the cancel page.
+
+- No account, no sign-up, no bank login
+- Nothing leaves your browser: no tracking, no data sent anywhere
+- Plain, readable code you can check yourself
+
+## Screenshots
+
+TrialGuard on a real two-step checkout (Shopify, in Firefox): it catches the first charge and the later full price:
+
+![TrialGuard on a Shopify checkout](screenshots/shopify-detected.png)
+
+Your trials, with a countdown and a one-click cancel link:
+
+![TrialGuard popup](screenshots/popup.png)
+
+## What it does
+
+| | |
+|---|---|
+| **Spots trial signups** | On a checkout or signup page that mentions a free trial, a small box asks *"Track this trial?"*. It fills in the service name, the end date and the price for you. |
+| **Catches two-step deals** | Deals like "3 days free, then $1/month for 3 months, then $39/month" get two reminders: one before the first charge and one before the full price starts. |
+| **Warns you in time** | Warnings 3 days before, 1 day before and on the day you'd be charged. You can change these in Settings. |
+| **One-click cancel** | Every warning links straight to that service's cancel or subscription page (Netflix, Spotify, Disney+, Hulu, Amazon Prime, YouTube, Apple, Microsoft/Xbox, Adobe and more). For any other service, it opens a "how to cancel" search. |
+| **Countdown list** | Click the shield in your toolbar to see every trial, sorted by which one charges next. The badge on the icon shows how many end this week, and turns red when one ends tomorrow or today. |
+| **Add trials yourself** | Started a trial on your phone or in an app? Click **+ Add a trial**. |
+
+## Supported browsers
+
+| Browser | Works? | How to install |
+|---|---|---|
+| Google Chrome | ✅ | Steps A |
+| Microsoft Edge | ✅ | Steps A |
+| Opera / Opera GX | ✅ | Steps A |
+| Brave | ✅ | Steps A |
+| Vivaldi | ✅ | Steps A |
+| Firefox (Windows, Mac, Linux) | ✅ | Steps B |
+| Safari (Mac) | ✅ code ready | Steps C (needs a Mac) |
+
+### Steps A: Chrome, Edge, Opera, Opera GX, Brave, Vivaldi
+1. Download this project: click the green **Code** button, then **Download ZIP**, and unzip it.
+2. Open your browser's extensions page by typing this into the address bar:
+   - Chrome: `chrome://extensions`
+   - Edge: `edge://extensions`
+   - Opera / Opera GX: `opera://extensions`
+   - Brave: `brave://extensions`
+   - Vivaldi: `vivaldi://extensions`
+3. Turn on **Developer mode** (a switch at the top right; in Edge it's on the left side).
+4. Click **Load unpacked** and pick the unzipped **TrialGuard** folder (the one with `manifest.json` in it).
+5. Pin the green shield to your toolbar: click the puzzle-piece icon, then the pin next to TrialGuard. In Opera and Opera GX, click the cube icon instead.
+
+### Steps B: Firefox
+1. Download and unzip the project (see Steps A, step 1).
+2. Type `about:debugging#/runtime/this-firefox` into the address bar.
+3. Click **Load Temporary Add-on...** and pick the `manifest.json` file inside the TrialGuard folder.
+4. Click the TrialGuard icon. If you see a yellow **Allow** box, click it so TrialGuard can spot trials on websites.
+
+Firefox removes temporary add-ons when it closes. For a permanent install, use the Firefox Add-ons store version once it's published.
+
+### Steps C: Safari (Mac only)
+Safari extensions have to be packaged on a Mac with Xcode:
+```
+xcrun safari-web-extension-converter /path/to/TrialGuard
+```
+Then build and run the generated project in Xcode, and turn on TrialGuard in **Safari > Settings > Extensions**. Safari doesn't support desktop notifications for extensions, so there TrialGuard opens a warning tab instead.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `manifest.json` | Tells the browser what TrialGuard is and what it may do |
+| `common.js` | Shared helpers: dates, reading trial length and price from a page, and the **cancel-link list** (add your own services here) |
+| `content.js` | Runs on web pages and shows the "Track this trial?" box |
+| `background.js` | Checks your trials every hour and sends the warnings |
+| `popup.html` / `popup.css` / `popup.js` | The window you see when you click the toolbar icon |
+| `warning.html` / `warning.js` | Full-page warning for browsers without notifications (Safari) |
+| `icons/` | The shield icon |
+
+## Privacy
+Full policy: [PRIVACY.md](PRIVACY.md).
+
+TrialGuard reads page text only on your own computer, to notice free-trial offers. Your trial list is saved in your browser's local storage. Nothing is ever sent to any server, and there are no analytics.
+
+## License
+MIT

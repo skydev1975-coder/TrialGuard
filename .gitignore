@@ -1,0 +1,3 @@
+# Built zips and version folders go in GitHub Releases, not in the code
+Builds/
+*.zip

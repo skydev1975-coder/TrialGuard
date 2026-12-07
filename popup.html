@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TrialGuard</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" class="logo">
+    <div class="title">
+      <h1>TrialGuard</h1>
+      <div class="sub">Free trials, caught before they charge</div>
+    </div>
+    <button id="btnSettings" class="icon-btn" title="Settings" aria-label="Settings">⚙</button>
+  </header>
+
+  <!-- Firefox asks for site access separately; this button asks for it in one click. -->
+  <div id="permBanner" class="banner" hidden>
+    <div>To spot free trials on websites, TrialGuard needs permission to read pages.</div>
+    <button id="btnGrant" class="primary small">Allow</button>
+  </div>
+
+  <main id="viewList">
+    <button id="btnAdd" class="primary wide">+ Add a trial</button>
+
+    <section id="secEnded" hidden>
+      <h2>Trial ended - did you cancel?</h2>
+      <div id="listEnded"></div>
+    </section>
+
+    <section>
+      <h2 id="activeHeading">Your trials</h2>
+      <div id="listActive"></div>
+      <div id="empty" class="empty" hidden>
+        <div class="empty-icon">🛡</div>
+        <b>No trials yet</b>
+        <div>When you start a free trial, TrialGuard offers to track it. You can also add one yourself with the button above.</div>
+      </div>
+    </section>
+
+    <section id="secCancelled" hidden>
+      <button id="toggleCancelled" class="link">Show cancelled (<span id="cancelledCount">0</span>)</button>
+      <div id="listCancelled" hidden></div>
+    </section>
+  </main>
+
+  <main id="viewForm" hidden>
+    <h2 id="formTitle">Add a trial</h2>
+    <label for="fService">Service name</label>
+    <input id="fService" list="knownServices" placeholder="e.g. Netflix" maxlength="60">
+    <datalist id="knownServices"></datalist>
+
+    <label>Trial length</label>
+    <div class="chips" id="lengthChips">
+      <button data-days="7">7 days</button>
+      <button data-days="14">14 days</button>
+      <button data-months="1">1 month</button>
+      <button data-months="3">3 months</button>
+    </div>
+
+    <label for="fEndBtn">Next bill date</label>
+    <div class="field-hint">Find it on the site's account page.</div>
+    <input id="fEnd" type="hidden">
+    <!-- Our own calendar: the browser's date picker opens behind the popup in Firefox -->
+    <button id="fEndBtn" class="date-btn" type="button"><span id="fEndText">Pick a day</span><span class="cal-icon">📅</span></button>
+    <div id="cal" class="cal" hidden>
+      <div class="cal-head">
+        <button type="button" id="calPrev" class="cal-nav" aria-label="Previous month">‹</button>
+        <div id="calTitle" class="cal-title"></div>
+        <button type="button" id="calNext" class="cal-nav" aria-label="Next month">›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <label for="fPrice">Price after the trial (optional)</label>
+    <input id="fPrice" placeholder="e.g. $9.99/month" maxlength="30">
+
+    <label for="fCancel">Cancel page (optional)</label>
+    <input id="fCancel" placeholder="Filled in for popular services" maxlength="500">
+
+    <div class="form-error" id="formError" hidden></div>
+    <div class="row">
+      <button id="btnSave" class="primary">Save trial</button>
+      <button id="btnCancelForm" class="soft">Back</button>
+    </div>
+  </main>
+
+  <main id="viewSettings" hidden>
+    <h2>Warn me</h2>
+    <label class="check"><input type="checkbox" data-warn="7"> 1 week before</label>
+    <label class="check"><input type="checkbox" data-warn="3"> 3 days before</label>
+    <label class="check"><input type="checkbox" data-warn="1"> 1 day before</label>
+    <label class="check"><input type="checkbox" data-warn="0"> On the day it charges</label>
+
+    <h2>When a page doesn't say how long the trial is</h2>
+    <label for="sDefault">Guess this many days</label>
+    <input id="sDefault" type="number" min="1" max="365">
+
+    <h2>Sites where I never ask</h2>
+    <div id="ignoredList" class="ignored"></div>
+
+    <div class="row">
+      <button id="btnSettingsDone" class="primary">Done</button>
+    </div>
+    <p class="privacy">Everything stays in this browser. No account, no tracking, nothing is sent anywhere.</p>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
