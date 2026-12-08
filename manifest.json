@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TrialGuard",
   "short_name": "TrialGuard",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Never get charged for a forgotten free trial. Spots trial signups and warns you before the charge, with a link to cancel.",
   "icons": {
     "16": "icons/icon16.png",
@@ -70,5 +70,6 @@
         "https://*/*"
       ]
     }
-  ]
+  ],
+  "homepage_url": "https://github.com/skydev1975-coder/TrialGuard"
 }

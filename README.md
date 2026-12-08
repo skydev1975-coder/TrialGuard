@@ -42,7 +42,7 @@ Your trials, with a countdown and a one-click cancel link:
 | Safari (Mac) | ✅ code ready | Steps C (needs a Mac) |
 
 ### Steps A: Chrome, Edge, Opera, Opera GX, Brave, Vivaldi
-1. Download this project: click the green **Code** button, then **Download ZIP**, and unzip it.
+1. Download the latest zip from [Releases](https://github.com/skydev1975-coder/TrialGuard/releases) and unzip it, or click the green **Code** button, then **Download ZIP**.
 2. Open your browser's extensions page by typing this into the address bar:
    - Chrome: `chrome://extensions`
    - Edge: `edge://extensions`
@@ -85,5 +85,16 @@ Full policy: [PRIVACY.md](PRIVACY.md).
 
 TrialGuard reads page text only on your own computer, to notice free-trial offers. Your trial list is saved in your browser's local storage. Nothing is ever sent to any server, and there are no analytics.
 
+## Support TrialGuard
+TrialGuard is free, with no ads and no tracking. If it saved you money, you can help keep it going:
+
+- ☕ [Buy me a coffee](https://buymeacoffee.com/skydev1975n)
+- 💳 [Donate by card](https://square.link/u/V0XEInQx) (secure payment through Square)
+- ₿ Bitcoin: `3KTYCLkBbWiJEiszsNtQheNNH8Gmxtk2LE`
+
+You'll find the same links in the extension: click the shield, then **☕ Support TrialGuard**.
+
+Ideas or problems? [Open an issue](https://github.com/skydev1975-coder/TrialGuard/issues).
+
 ## License
-MIT
+MIT · Made by skyDev · [Anti Ripple](https://antiripple.github.io)

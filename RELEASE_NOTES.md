@@ -1,5 +1,16 @@
 # TrialGuard - Release Notes
 
+## v1.0.7 (2026-12-08)
+
+**New**
+- "☕ Support TrialGuard" in the popup: Buy Me a Coffee, donate by card (Square), and a Bitcoin address with a Copy button
+- "Suggest an idea" link to GitHub Issues
+- Support section in the README
+
+**Fixed**
+- GitHub links in the privacy policy and store listing now point to skydev1975-coder/TrialGuard
+- Removed the duplicate build folders from the repository
+
 ## v1.0.6 (2026-12-07)
 
 **Store-ready**

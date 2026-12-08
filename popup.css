@@ -102,3 +102,16 @@ label.check input { accent-color: #3ddc97; width: 16px; height: 16px; }
 .cal-day.today { box-shadow: inset 0 0 0 1px #3ddc97; }
 .cal-day.picked { background: #3ddc97; color: #08130d; font-weight: 700; }
 .field-hint { font-size: 11px; color: #6f7c8d; margin: -2px 0 5px; }
+
+/* Support screen */
+.support-link { display: block; margin: 14px auto 0; background: none; color: #8a97a8; font-size: 12px; padding: 4px 8px; }
+.support-link:hover { color: #3ddc97; }
+.support-text { color: #aab4c0; margin: 0 0 12px; }
+.support-buttons { display: flex; flex-direction: column; gap: 8px; }
+.sup-btn { background: #1d3b2e; color: #3ddc97; font-weight: 700; padding: 10px; border: 1px solid #2b5a45; }
+.sup-btn:hover { background: #24493a; }
+.btc-row { display: flex; gap: 6px; align-items: center; }
+.btc-row code { flex: 1; background: #0b0e12; border: 1px solid #2a3340; border-radius: 8px; padding: 7px 8px;
+  font-size: 10.5px; color: #c5cfdb; word-break: break-all; user-select: all; }
+.soft.small { padding: 7px 10px; font-size: 12px; }
+.support-links { display: flex; gap: 14px; justify-content: center; margin-top: 6px; }
