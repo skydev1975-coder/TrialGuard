@@ -16,7 +16,7 @@
     return e;
   }
   function show(view) {
-    for (const v of ["viewList", "viewForm", "viewSettings"]) $(v).hidden = v !== view;
+    for (const v of ["viewList", "viewForm", "viewSettings", "viewSupport"]) $(v).hidden = v !== view;
   }
   async function load() {
     const data = await chrome.storage.local.get(["trials", "settings", "ignoredSites"]);
@@ -258,6 +258,23 @@
     await chrome.storage.local.set({ settings });
     chrome.runtime.sendMessage({ type: "recheck" }).catch(() => {});
     show("viewList");
+  });
+
+  // ---------- support screen (donation links open in a new tab; nothing is sent) ----------
+  $("btnSupport").addEventListener("click", () => show("viewSupport"));
+  $("btnSupportBack").addEventListener("click", () => show("viewList"));
+  for (const b of document.querySelectorAll("#viewSupport [data-url]")) {
+    b.addEventListener("click", () => openUrl(b.dataset.url));
+  }
+  $("btnCopyBtc").addEventListener("click", async () => {
+    const addr = $("btcAddress").textContent.trim();
+    try { await navigator.clipboard.writeText(addr); }
+    catch (e) { // older browsers: select the text so it can be copied by hand
+      const r = document.createRange(); r.selectNodeContents($("btcAddress"));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    $("btnCopyBtc").textContent = "Copied ✓";
+    setTimeout(() => { $("btnCopyBtc").textContent = "Copy"; }, 1800);
   });
 
   // ---------- site permission (Firefox / Safari ask for it separately) ----------

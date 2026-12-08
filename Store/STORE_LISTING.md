@@ -1,8 +1,10 @@
 # TrialGuard - Store listing (copy and paste)
 
-Upload this zip to every store: `Builds\TrialGuard1.0.6\...\TrialGuard1.0.6.zip`
+Upload this zip to every store: `Builds\TrialGuard1.0.7\...\TrialGuard1.0.7.zip`
 Privacy policy link: `https://antiripple.github.io/trialguard/privacy.html`
-Support / homepage link: `https://github.com/antiripple/TrialGuard`
+Homepage link: `https://github.com/skydev1975-coder/TrialGuard`
+Support link: `https://github.com/skydev1975-coder/TrialGuard/issues`
+Donation link (stores that ask): `https://buymeacoffee.com/skydev1975n`
 
 ---
 
@@ -40,6 +42,9 @@ YOUR DATA STAYS WITH YOU
 • Nothing is sent anywhere: your trial list is saved only in your browser
 • No ads and no tracking
 • Free and open source: read the code on GitHub
+
+SUPPORT
+TrialGuard is free. If it saved you money, you can buy me a coffee or donate from the "Support TrialGuard" link in the extension.
 
 HOW TO USE IT
 1. Start a free trial like you normally do. TrialGuard shows a small box: click "Track this trial".
