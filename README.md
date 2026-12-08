@@ -48,7 +48,7 @@ Your trials, with a countdown and a one-click cancel link:
 | Safari (Mac) | ✅ code ready | Steps C (needs a Mac) |
 
 ### Steps A: Chrome, Edge, Opera, Opera GX, Brave, Vivaldi
-1. Download the latest zip from [Releases](https://github.com/skydev1975-coder/TrialGuard/releases) and unzip it, or click the green **Code** button, then **Download ZIP**.
+1. Download **TrialGuard1.0.7.zip** (under **Assets**) from the [latest release](https://github.com/skydev1975-coder/TrialGuard/releases/latest) and unzip it. Don't use the green **Code** button or the "Source code" files: they put everything one folder deeper.
 2. Open your browser's extensions page by typing this into the address bar:
    - Chrome: `chrome://extensions`
    - Edge: `edge://extensions`
@@ -60,9 +60,9 @@ Your trials, with a countdown and a one-click cancel link:
 5. Pin the green shield to your toolbar: click the puzzle-piece icon, then the pin next to TrialGuard. In Opera and Opera GX, click the cube icon instead.
 
 ### Steps B: Firefox
-1. Download and unzip the project (see Steps A, step 1).
+1. Download **TrialGuard1.0.7.zip** from the [latest release](https://github.com/skydev1975-coder/TrialGuard/releases/latest) (no need to unzip).
 2. Type `about:debugging#/runtime/this-firefox` into the address bar.
-3. Click **Load Temporary Add-on...** and pick the `manifest.json` file inside the TrialGuard folder.
+3. Click **Load Temporary Add-on...** and pick the zip.
 4. Click the TrialGuard icon. If you see a yellow **Allow** box, click it so TrialGuard can spot trials on websites.
 
 Firefox removes temporary add-ons when it closes. For a permanent install, use the Firefox Add-ons store version once it's published.
