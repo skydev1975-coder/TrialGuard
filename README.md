@@ -8,6 +8,12 @@ TrialGuard is a free browser extension. When you start a free trial, it offers t
 - Nothing leaves your browser: no tracking, no data sent anywhere
 - Plain, readable code you can check yourself
 
+## Demo
+
+![TrialGuard demo: spotting a trial, tracking both charges, the trial list and the warning](screenshots/TrialGuard_demo.gif)
+
+[Watch the demo in HD (MP4)](screenshots/TrialGuard_demo.mp4)
+
 ## Screenshots
 
 TrialGuard on a real two-step checkout (Shopify, in Firefox): it catches the first charge and the later full price:
