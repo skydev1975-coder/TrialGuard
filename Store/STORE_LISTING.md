@@ -21,6 +21,8 @@ Never get charged for a forgotten free trial. Spots trial signups and warns you 
 - Opera: **Productivity**
 
 ## Full description
+(No brand names in store descriptions: Chrome rejects lists of them as keyword spam.)
+
 
 Forgot to cancel a free trial again? TrialGuard remembers for you.
 
@@ -30,7 +32,7 @@ WHAT IT DOES
 • Spots free-trial and intro-deal signup pages ("7-day free trial", "2 months for $6.99")
 • Catches two-step deals too: free, then cheap, then full price. You get a reminder before each charge
 • Warns you 3 days before, 1 day before and on the day you'd be charged (you choose)
-• One-click cancel links for popular services like Netflix, Spotify, Disney+, Hulu, Amazon Prime, YouTube Premium, Apple, Microsoft and Adobe
+• One-click link to the cancel page for many popular streaming, music and software services
 • Countdown list of all your trials, sorted by which charges next
 • Badge on the icon shows how many trials end this week
 • Add trials yourself for signups made on your phone or in an app
