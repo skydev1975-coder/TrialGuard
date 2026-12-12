@@ -1,6 +1,6 @@
 # TrialGuard Privacy Policy
 
-_Last updated: December 8, 2026_
+_Last updated: December 11, 2026_
 
 TrialGuard is a browser extension that helps you avoid being charged for free trials you forgot to cancel. It is built to keep your data on your own computer.
 
@@ -17,10 +17,14 @@ Only what you choose to track:
 This is saved in your browser's local extension storage on your computer.
 
 ## What TrialGuard does not do
-- It does not send any data to any server. It makes no network requests at all.
+- It does not send your trials, the pages you visit or anything you type to any server.
+- The only network request is the optional Pro check (see below).
 - It has no account, no sign-up and no bank login.
 - It has no analytics, no ads and no tracking.
 - It does not sell or share data with anyone.
+
+## TrialGuard Pro (optional)
+Pro is a one-time $2.99 payment through [ExtensionPay](https://extensionpay.com) and Stripe. To know whether Pro is unlocked, TrialGuard asks extensionpay.com using a random key made for this install. If you buy Pro, you type your email and card on ExtensionPay's and Stripe's own pages; TrialGuard never sees your card. Your trial list never leaves your computer, and a Pro backup is only text you copy yourself.
 
 ## Donation links
 The "Support TrialGuard" screen has links to Buy Me a Coffee and Square. They only open those websites in a new tab when you click them. TrialGuard sends nothing to them. The Copy button puts the Bitcoin address on your clipboard, on your own computer.

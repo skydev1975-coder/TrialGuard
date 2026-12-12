@@ -6,6 +6,9 @@
   let trials = [];
   let settings = Object.assign({}, TG.DEFAULT_SETTINGS);
   let editingId = null;
+  let isPro = false;
+  let formRepeat = "";
+  const EXTPAY_ID = "trialguard";   // must match background.js
   const SITE_ORIGINS = ["http://*/*", "https://*/*"];
 
   // ---------- helpers ----------
@@ -16,7 +19,7 @@
     return e;
   }
   function show(view) {
-    for (const v of ["viewList", "viewForm", "viewSettings", "viewSupport"]) $(v).hidden = v !== view;
+    for (const v of ["viewList", "viewForm", "viewSettings", "viewSupport", "viewPro"]) $(v).hidden = v !== view;
   }
   async function load() {
     const data = await chrome.storage.local.get(["trials", "settings", "ignoredSites"]);
@@ -47,7 +50,9 @@
     top.appendChild(pill);
     card.appendChild(top);
 
-    const metaBits = TG.isFullPrice(t)
+    const metaBits = t.repeat
+      ? ["Renews " + TG.prettyDay(t.endDate) + (t.repeat === "year" ? " (yearly)" : " (monthly)")].concat(t.price ? [TG.normalizePrice(t.price)] : [])
+      : TG.isFullPrice(t)
       ? ["Full price from " + TG.prettyDay(t.endDate)].concat(t.price ? [TG.normalizePrice(t.price)] : [])
       : ["Ends " + TG.prettyDay(t.endDate)].concat(t.price ? ["then " + TG.normalizePrice(t.price)] : []);
     card.appendChild(el("div", "meta", metaBits.join(" · ")));
@@ -101,6 +106,31 @@
     $("activeHeading").textContent = active.length ? "Your trials (" + active.length + ")" : "Your trials";
     $("secCancelled").hidden = cancelled.length === 0;
     $("cancelledCount").textContent = cancelled.length;
+    renderPro(active, cancelled);
+  }
+
+  // ---------- Pro: money summary ----------
+  // "$9.99/month" -> 9.99, "$120/year" -> 10, "€3 a week" -> 13
+  function monthlyAmount(price) {
+    const p = String(price || "");
+    const m = p.match(/(\d{1,5}(?:[.,]\d{1,2})?)/);
+    if (!m) return 0;
+    let v = parseFloat(m[1].replace(",", "."));
+    if (/(\/\s*(yr|year)|annual|yearly|per year|a year)/i.test(p)) v /= 12;
+    else if (/(week|wk)/i.test(p)) v = v * 52 / 12;
+    return v;
+  }
+  function money(v, list) {
+    const sym = (list.map(t => String(t.price || "").match(/[$€£¥₹]/)).find(Boolean) || ["$"])[0];
+    return sym + (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, "");
+  }
+  function renderPro(active, cancelled) {
+    $("btnProTeaser").hidden = isPro;
+    $("proSummary").hidden = !isPro || (active.length + cancelled.length === 0);
+    if (!isPro) return;
+    const all = active.concat(cancelled);
+    $("sumCharge").textContent = money(active.reduce((a, t) => a + monthlyAmount(t.price), 0), all);
+    $("sumSaved").textContent = money(cancelled.reduce((a, t) => a + monthlyAmount(t.price), 0), all);
   }
 
   $("toggleCancelled").addEventListener("click", () => {
@@ -124,6 +154,8 @@
     $("fCancel").value = t ? (t.cancelUrl || "") : "";
     $("formError").hidden = true;
     setChip(t ? null : (settings.defaultTrialDays || 7));
+    setRepeat(t && t.repeat ? t.repeat : "");
+    $("repeatWrap").hidden = !isPro;
     show("viewForm");
     $("fService").focus();
   }
@@ -136,6 +168,15 @@
     closeCal();
     for (const x of $("lengthChips").querySelectorAll("button")) x.classList.toggle("on", x === b);
   });
+  function setRepeat(r) {
+    formRepeat = r || "";
+    for (const b of $("repeatChips").querySelectorAll("button")) b.classList.toggle("on", b.dataset.repeat === formRepeat);
+  }
+  $("repeatChips").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (b) setRepeat(b.dataset.repeat);
+  });
+
   // ---------- built-in calendar ----------
   let calMonth = null; // first day of the month on show
 
@@ -203,13 +244,13 @@
       const t = trials.find(x => x.id === editingId);
       if (t) {
         if (t.endDate !== endDate) t.warned = {}; // new date, warn again
-        Object.assign(t, { service, endDate, price: TG.normalizePrice($("fPrice").value), cancelUrl });
+        Object.assign(t, { service, endDate, price: TG.normalizePrice($("fPrice").value), cancelUrl, repeat: formRepeat });
         await saveTrials();
       }
     } else {
       await chrome.runtime.sendMessage({
         type: "addTrial",
-        trial: { service, endDate, price: TG.normalizePrice($("fPrice").value), cancelUrl, addedFrom: "manual" }
+        trial: { service, endDate, price: TG.normalizePrice($("fPrice").value), cancelUrl, addedFrom: "manual", repeat: formRepeat }
       });
       await load();
     }
@@ -224,6 +265,10 @@
     for (const box of document.querySelectorAll("[data-warn]")) {
       box.checked = settings.warnDays.includes(Number(box.dataset.warn));
     }
+    const w14 = document.querySelector('[data-warn="14"]');
+    w14.disabled = !isPro;
+    if (!isPro) w14.checked = false;
+    $("warn14Row").classList.toggle("locked", !isPro);
     $("sDefault").value = settings.defaultTrialDays || 7;
     const ignored = Array.isArray(data.ignoredSites) ? data.ignoredSites : [];
     const box = $("ignoredList");
@@ -258,6 +303,69 @@
     await chrome.storage.local.set({ settings });
     chrome.runtime.sendMessage({ type: "recheck" }).catch(() => {});
     show("viewList");
+  });
+
+  // ---------- Pro (one-time unlock through ExtensionPay) ----------
+  function applyPro(paid) {
+    isPro = !!paid;
+    $("proLocked").hidden = isPro;
+    $("proOn").hidden = !isPro;
+    render();
+  }
+  let extpay = null;
+  try { extpay = ExtPay(EXTPAY_ID); } catch (e) { /* payments unavailable */ }
+  chrome.storage.onChanged.addListener((ch, area) => {
+    if (area === "local" && ch.proPaid) applyPro(ch.proPaid.newValue);
+  });
+  function refreshPro() {
+    if (!extpay) return;
+    extpay.getUser()
+      .then(user => chrome.storage.local.set({ proPaid: !!user.paid }))
+      .catch(() => { /* offline: keep the saved status */ });
+  }
+  $("btnProTeaser").addEventListener("click", () => show("viewPro"));
+  $("btnSettingsPro").addEventListener("click", () => show("viewPro"));
+  $("btnProBack").addEventListener("click", () => show("viewList"));
+
+// Open ExtensionPay. If it can't be reached, say so on the button instead of doing nothing.
+async function payAction(btn, fn) {
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = "Opening…";
+  try {
+    if (!extpay) throw new Error("payments unavailable");
+    await fn();
+    btn.textContent = label;
+  } catch (e) {
+    console.error("Pro unlock:", e);
+    btn.textContent = "Couldn't open it. Try again later";
+    setTimeout(() => { btn.textContent = label; }, 4000);
+  } finally { btn.disabled = false; }
+}
+  $("btnBuyPro").addEventListener("click", e => payAction(e.currentTarget, () => extpay.openPaymentPage()));
+  $("btnRestorePro").addEventListener("click", e => payAction(e.currentTarget, () => extpay.openLoginPage()));
+
+  // Backup = the whole list as text. Copy it, keep it anywhere, paste it back later.
+  const say = msg => { $("backupMsg").textContent = msg; };
+  $("btnBackup").addEventListener("click", async () => {
+    const data = await chrome.storage.local.get(["trials", "settings", "ignoredSites"]);
+    const text = JSON.stringify({ app: "TrialGuard", version: 1, saved: TG.toDayString(TG.today()), ...data });
+    try { await navigator.clipboard.writeText(text); say("Backup copied. Paste it in a note or email to keep it safe."); }
+    catch (e) { $("restoreBox").hidden = false; $("restoreText").value = text; $("restoreText").select(); say("Copy the text above (Ctrl+C)."); }
+  });
+  $("btnRestoreShow").addEventListener("click", () => { $("restoreBox").hidden = !$("restoreBox").hidden; $("restoreText").value = ""; $("restoreText").focus(); say(""); });
+  $("btnRestoreDo").addEventListener("click", async () => {
+    let data;
+    try { data = JSON.parse($("restoreText").value); } catch (e) { data = null; }
+    if (!data || data.app !== "TrialGuard" || !Array.isArray(data.trials)) { say("That doesn't look like a TrialGuard backup."); return; }
+    // Add trials we don't have yet; never delete anything.
+    const have = new Set(trials.map(t => t.id));
+    const added = data.trials.filter(t => t && t.id && t.service && TG.parseDay(t.endDate) && !have.has(t.id));
+    trials = trials.concat(added);
+    await saveTrials();
+    if (data.settings) await chrome.storage.local.set({ settings: Object.assign({}, settings, data.settings) });
+    $("restoreBox").hidden = true;
+    say("Restored " + added.length + (added.length === 1 ? " item." : " items."));
+    render();
   });
 
   // ---------- support screen (donation links open in a new tab; nothing is sent) ----------
@@ -296,6 +404,10 @@
   const dl = $("knownServices");
   for (const entry of TG.CANCEL_LINKS) { const o = document.createElement("option"); o.value = entry.name; dl.appendChild(o); }
 
-  load().then(render);
+  load().then(async () => {
+    const d = await chrome.storage.local.get({ proPaid: false });
+    applyPro(d.proPaid);
+    refreshPro();
+  });
   checkPermission();
 })();

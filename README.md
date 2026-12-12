@@ -5,7 +5,7 @@
 TrialGuard is a free browser extension. When you start a free trial, it offers to track it. Before the trial turns into a paid subscription, it warns you and gives you a one-click link to the cancel page.
 
 - No account, no sign-up, no bank login
-- Nothing leaves your browser: no tracking, no data sent anywhere
+- Your trials never leave your browser: no tracking, no analytics
 - Plain, readable code you can check yourself
 
 ## Demo
@@ -34,6 +34,19 @@ Your trials, with a countdown and a one-click cancel link:
 | **One-click cancel** | Every warning links straight to that service's cancel or subscription page (Netflix, Spotify, Disney+, Hulu, Amazon Prime, YouTube, Apple, Microsoft/Xbox, Adobe and more). For any other service, it opens a "how to cancel" search. |
 | **Countdown list** | Click the shield in your toolbar to see every trial, sorted by which one charges next. The badge on the icon shows how many end this week, and turns red when one ends tomorrow or today. |
 | **Add trials yourself** | Started a trial on your phone or in an app? Click **+ Add a trial**. |
+
+## ⭐ TrialGuard Pro
+
+Everything above stays free. Pro is **$2.99 once**: no subscription, yours forever.
+
+| | |
+|---|---|
+| **Subscriptions** | Track regular bills (Netflix, Spotify, gym) that repeat every month or year. TrialGuard warns you before every renewal and moves to the next date by itself. |
+| **Money summary** | See what you'll be charged each month, and what you saved by cancelling. |
+| **2 weeks' warning** | An extra warning 14 days before. |
+| **Backup** | Copy your whole list as text and paste it back later, or on another computer. |
+
+Click the shield, then **⭐ Pro: track subscriptions too**. Already paid on another browser? Click **Already paid? Restore it** and use the same email.
 
 ## Supported browsers
 
@@ -89,7 +102,7 @@ Then build and run the generated project in Xcode, and turn on TrialGuard in **S
 ## Privacy
 Full policy: [PRIVACY.md](PRIVACY.md).
 
-TrialGuard reads page text only on your own computer, to notice free-trial offers. Your trial list is saved in your browser's local storage. Nothing is ever sent to any server, and there are no analytics.
+TrialGuard reads page text only on your own computer, to notice free-trial offers. Your trial list is saved in your browser's local storage. Your trials are never sent to any server, and there are no analytics. The only request is the optional Pro check to extensionpay.com.
 
 ## Support TrialGuard
 TrialGuard is free, with no ads and no tracking. If it saved you money, you can help keep it going:
