@@ -24,6 +24,11 @@
   <main id="viewList">
     <button id="btnAdd" class="primary wide">+ Add a trial</button>
 
+    <div id="proSummary" class="summary" hidden>
+      <div><span>Will charge</span><b id="sumCharge">$0</b><small>a month</small></div>
+      <div><span>Saved by cancelling</span><b id="sumSaved">$0</b><small>a month</small></div>
+    </div>
+
     <section id="secEnded" hidden>
       <h2>Trial ended - did you cancel?</h2>
       <div id="listEnded"></div>
@@ -44,6 +49,7 @@
       <div id="listCancelled" hidden></div>
     </section>
 
+    <button id="btnProTeaser" class="pro-teaser" hidden>⭐ Pro: track subscriptions too</button>
     <button id="btnSupport" class="support-link">☕ Support TrialGuard</button>
   </main>
 
@@ -100,6 +106,15 @@
     <label for="fPrice">Price after the trial (optional)</label>
     <input id="fPrice" placeholder="e.g. $9.99/month" maxlength="30">
 
+    <div id="repeatWrap" hidden>
+      <label>Repeats</label>
+      <div class="chips" id="repeatChips">
+        <button type="button" data-repeat="">No, it's a trial</button>
+        <button type="button" data-repeat="month">Every month</button>
+        <button type="button" data-repeat="year">Every year</button>
+      </div>
+    </div>
+
     <label for="fCancel">Cancel page (optional)</label>
     <input id="fCancel" placeholder="Filled in for popular services" maxlength="500">
 
@@ -112,6 +127,7 @@
 
   <main id="viewSettings" hidden>
     <h2>Warn me</h2>
+    <label class="check" id="warn14Row"><input type="checkbox" data-warn="14"> 2 weeks before <span class="star">⭐ Pro</span></label>
     <label class="check"><input type="checkbox" data-warn="7"> 1 week before</label>
     <label class="check"><input type="checkbox" data-warn="3"> 3 days before</label>
     <label class="check"><input type="checkbox" data-warn="1"> 1 day before</label>
@@ -126,10 +142,43 @@
 
     <div class="row">
       <button id="btnSettingsDone" class="primary">Done</button>
+      <button id="btnSettingsPro" class="soft">⭐ Pro</button>
     </div>
     <p class="privacy">Everything stays in this browser. No account, no tracking, nothing is sent anywhere.</p>
   </main>
 
+  <main id="viewPro" hidden>
+    <h2>TrialGuard Pro</h2>
+    <ul class="pro-list">
+      <li>🔁 Track regular subscriptions, with a warning before every renewal</li>
+      <li>💰 See what you'll be charged each month and what you saved</li>
+      <li>⏰ Extra warning 2 weeks before</li>
+      <li>💾 Back up and restore your list</li>
+    </ul>
+    <div id="proLocked">
+      <button id="btnBuyPro" class="primary wide">Unlock Pro – $2.99 once</button>
+      <p class="pro-note">One payment. No subscription. Yours forever.</p>
+      <button id="btnRestorePro" class="link">Already paid? Restore it</button>
+    </div>
+    <div id="proOn" hidden>
+      <div class="pro-ok">✓ Pro is unlocked. Thank you!</div>
+      <h2>Backup</h2>
+      <div class="row">
+        <button id="btnBackup" class="soft">Copy backup</button>
+        <button id="btnRestoreShow" class="soft">Restore a backup</button>
+      </div>
+      <div id="restoreBox" hidden>
+        <textarea id="restoreText" rows="3" placeholder="Paste a TrialGuard backup here"></textarea>
+        <button id="btnRestoreDo" class="primary small">Restore</button>
+      </div>
+      <div id="backupMsg" class="field-hint"></div>
+    </div>
+    <div class="row">
+      <button id="btnProBack" class="soft">Back</button>
+    </div>
+  </main>
+
+  <script src="ExtPay.js"></script>
   <script src="common.js"></script>
   <script src="popup.js"></script>
 </body>

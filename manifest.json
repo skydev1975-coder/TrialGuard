@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TrialGuard",
   "short_name": "TrialGuard",
-  "version": "1.0.7",
+  "version": "1.1.0",
   "description": "Never get charged for a forgotten free trial. Spots trial signups and warns you before the charge, with a link to cancel.",
   "icons": {
     "16": "icons/icon16.png",
@@ -23,6 +23,7 @@
     "service_worker": "background.js",
     "scripts": [
       "common.js",
+      "ExtPay.js",
       "background.js"
     ]
   },
@@ -47,6 +48,15 @@
       ],
       "run_at": "document_idle",
       "all_frames": false
+    },
+    {
+      "matches": [
+        "https://extensionpay.com/*"
+      ],
+      "js": [
+        "ExtPay.js"
+      ],
+      "run_at": "document_start"
     }
   ],
   "browser_specific_settings": {

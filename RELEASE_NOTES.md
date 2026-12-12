@@ -1,5 +1,15 @@
 # TrialGuard - Release Notes
 
+## v1.1.0 (2026-12-11)
+
+**New: ⭐ TrialGuard Pro ($2.99 once, no subscription)**
+- Track regular subscriptions (every month or every year), with a warning before every renewal. The next date is set by itself
+- Money summary at the top: what you'll be charged each month, and what you saved by cancelling
+- Extra warning 2 weeks before
+- Back up your list (copy as text) and restore it
+
+Everything that was free stays free.
+
 ## v1.0.7 (2026-12-08)
 
 **New**

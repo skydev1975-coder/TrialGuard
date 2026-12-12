@@ -2,7 +2,20 @@
 
 // Chrome loads this file alone as a service worker; Firefox loads common.js first (see manifest).
 if (typeof TG === "undefined" && typeof importScripts === "function") {
-  importScripts("common.js");
+  importScripts("common.js", "ExtPay.js");
+}
+
+// ---------- Pro: one-time unlock through ExtensionPay ----------
+const EXTPAY_ID = "trialguard";   // must match the extension id on extensionpay.com
+const extpay = ExtPay(EXTPAY_ID);
+extpay.startBackground();
+// Paid status is saved in storage so everything works offline.
+extpay.onPaid.addListener(() => chrome.storage.local.set({ proPaid: true }));
+async function refreshPro() {
+  try {
+    const user = await ExtPay(EXTPAY_ID).getUser();
+    await chrome.storage.local.set({ proPaid: !!user.paid });
+  } catch (e) { /* offline: keep the saved status */ }
 }
 
 const CHECK_ALARM = "trialguard-check";
@@ -36,6 +49,12 @@ async function updateBadge() {
 function warningMessage(trial, days) {
   const when = days <= 0 ? "TODAY" : days === 1 ? "TOMORROW" : "in " + days + " days";
   const price = trial.price ? " (" + TG.normalizePrice(trial.price) + ")" : "";
+  if (trial.repeat) {
+    return {
+      title: "⚠ " + trial.service + " renews " + when,
+      message: "Next charge " + TG.prettyDay(trial.endDate) + price + ".\nClick here to open the cancel page."
+    };
+  }
   return {
     title: "⚠ " + trial.service + " will charge you " + when,
     message: (TG.isFullPrice(trial) ? "Full price starts " : "Your free trial ends ") + TG.prettyDay(trial.endDate) + price + ".\nClick here to open the cancel page."
@@ -72,6 +91,17 @@ async function checkTrials() {
   const { trials, settings } = await getData();
   const warnDays = (settings.warnDays || []).slice().sort((a, b) => b - a); // e.g. [3, 1, 0]
   let changed = false;
+
+  // Subscriptions (Pro): once a renewal day has passed, move to the next one and warn again.
+  for (const t of trials) {
+    if (t.status !== "active" || !t.repeat) continue;
+    let d = TG.parseDay(t.endDate);
+    if (!d || TG.daysUntil(t.endDate) >= 0) continue;
+    for (let i = 0; i < 400 && TG.daysUntil(TG.toDayString(d)) < 0; i++) d = TG.addMonths(d, t.repeat === "year" ? 12 : 1);
+    t.endDate = TG.toDayString(d);
+    t.warned = {};
+    changed = true;
+  }
 
   for (const t of trials) {
     if (t.status !== "active") continue;
@@ -123,7 +153,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         status: "active",
         warned: {},
         addedFrom: t.addedFrom || "manual",
-        kind: t.kind === "full" ? "full" : "trial"
+        kind: t.kind === "full" ? "full" : "trial",
+        repeat: t.repeat === "month" || t.repeat === "year" ? t.repeat : ""
       };
       if (!TG.parseDay(trial.endDate)) {
         sendResponse({ ok: false, error: "Missing end date" });
@@ -168,4 +199,6 @@ async function setup() {
 
 chrome.runtime.onInstalled.addListener(setup);
 chrome.runtime.onStartup.addListener(setup);
+chrome.runtime.onInstalled.addListener(refreshPro);
+chrome.runtime.onStartup.addListener(refreshPro);
 setup();
