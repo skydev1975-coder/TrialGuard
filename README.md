@@ -8,6 +8,8 @@ TrialGuard is a free browser extension. When you start a free trial, it offers t
 - Your trials never leave your browser: no tracking, no analytics
 - Plain, readable code you can check yourself
 
+**Firefox:** install it with one click from [Firefox Add-ons](https://addons.mozilla.org/addon/trialguard/). The Chrome Web Store version is in review, so on Chrome, Edge, Brave and Opera use the steps below for now.
+
 ## Demo
 
 ![TrialGuard demo: spotting a trial, tracking both charges, the trial list and the warning](screenshots/TrialGuard_demo.gif)
@@ -78,7 +80,7 @@ Click the shield, then **⭐ Pro: track subscriptions too**. Already paid on ano
 3. Click **Load Temporary Add-on...** and pick the zip.
 4. Click the TrialGuard icon. If you see a yellow **Allow** box, click it so TrialGuard can spot trials on websites.
 
-Firefox removes temporary add-ons when it closes. For a permanent install, use the Firefox Add-ons store version once it's published.
+Firefox removes temporary add-ons when it closes. For a permanent install, use the [Firefox Add-ons](https://addons.mozilla.org/addon/trialguard/) version instead.
 
 ### Steps C: Safari (Mac only)
 Safari extensions have to be packaged on a Mac with Xcode:
