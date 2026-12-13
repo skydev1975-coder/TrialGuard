@@ -8,7 +8,12 @@ TrialGuard is a free browser extension. When you start a free trial, it offers t
 - Your trials never leave your browser: no tracking, no analytics
 - Plain, readable code you can check yourself
 
-**Firefox:** install it with one click from [Firefox Add-ons](https://addons.mozilla.org/addon/trialguard/). The Chrome Web Store version is in review, so on Chrome, Edge, Brave and Opera use the steps below for now.
+TrialGuard is live. Install it with one click, and it updates by itself:
+
+- **Chrome, Edge, Brave, Opera, Vivaldi:** [Chrome Web Store](https://chromewebstore.google.com/detail/hdphegnhffonfnaloapjohhdiemmninn)
+- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/addon/trialguard/)
+
+The steps below are only for installing from this page instead, for example to try the newest version before the stores have it.
 
 ## Demo
 
