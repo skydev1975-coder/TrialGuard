@@ -1,5 +1,7 @@
 # TrialGuard
 
+**⬇ Download:** [Chrome, Edge, Brave, Opera](https://chromewebstore.google.com/detail/hdphegnhffonfnaloapjohhdiemmninn) · [Firefox](https://addons.mozilla.org/addon/trialguard/) · [Zip file (latest release)](https://github.com/skydev1975-coder/TrialGuard/releases/latest)
+
 **Never get charged for a forgotten free trial.**
 
 TrialGuard is a free browser extension. When you start a free trial, it offers to track it. Before the trial turns into a paid subscription, it warns you and gives you a one-click link to the cancel page.
